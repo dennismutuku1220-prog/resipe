@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Finder - Discover Delicious Recipes</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1>🍳 Recipe Finder</h1>
+                <p>Discover amazing recipes from around the world</p>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="search-section">
+                <div class="search-container">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Search for recipes (e.g., pasta, chicken, dessert...)" 
+                        autocomplete="off"
+                    >
+                    <button id="searchBtn" class="search-btn">Search</button>
+                </div>
+                
+                <div class="filters">
+                    <h3>Popular Categories</h3>
+                    <div class="category-buttons" id="categoryButtons">
+                        <button class="category-btn active" data-category="all">All</button>
+                        <button class="category-btn" data-category="chicken">Chicken</button>
+                        <button class="category-btn" data-category="beef">Beef</button>
+                        <button class="category-btn" data-category="seafood">Seafood</button>
+                        <button class="category-btn" data-category="vegetarian">Vegetarian</button>
+                        <button class="category-btn" data-category="dessert">Dessert</button>
+                        <button class="category-btn" data-category="pasta">Pasta</button>
+                        <button class="category-btn" data-category="breakfast">Breakfast</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="loading" id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Finding delicious recipes...</p>
+            </div>
+
+            <div class="error-message" id="errorMessage" style="display: none;"></div>
+
+            <div class="recipes-grid" id="recipesGrid">
+                <!-- Recipe cards will be inserted here -->
+            </div>
+
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <div class="empty-icon">🔍</div>
+                <h2>No recipes found</h2>
+                <p>Try searching for something else or browse by category</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Recipe Detail Modal -->
+    <div class="modal" id="recipeModal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModal">&times;</span>
+            <div id="recipeDetails">
+                <!-- Recipe details will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Recipe Finder. Powered by TheMealDB API</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
